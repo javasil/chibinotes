@@ -1,0 +1,202 @@
+<link rel="stylesheet" href="{{ 'template-product.css' | asset_url }}" media="print" onload="this.media='all'">
+
+<div class="product-template">
+  <div class="container">
+    <div class="product-grid">
+      <div class="product-media">
+        {% if product.featured_image %}
+          <img
+            src="{{ product.featured_image | img_url: '800x' }}"
+            alt="{{ product.featured_image.alt | escape }}"
+            class="product-featured-image"
+          >
+        {% else %}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {% endif %}
+
+        {% if product.images.size > 1 %}
+          <div class="product-thumbnails">
+            {% for image in product.images %}
+              <img
+                src="{{ image | img_url: '100x' }}"
+                alt="{{ image.alt | escape }}"
+                class="product-thumbnail"
+              >
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="product-info">
+        <h1 class="product-title">{{ product.title }}</h1>
+
+        <div class="product-price">
+          {% if product.compare_at_price > product.price %}
+            <span class="product-price-compare">{{ product.compare_at_price | money }}</span>
+          {% endif %}
+          <span class="product-price-regular">{{ product.price | money }}</span>
+        </div>
+
+        {% if product.description != blank %}
+          <div class="product-description rte">
+            {{ product.description }}
+          </div>
+        {% endif %}
+
+        {% form 'product', product %}
+          <div class="product-form">
+            {% unless product.has_only_default_variant %}
+              {% for option in product.options_with_values %}
+                <div class="product-option">
+                  <label>{{ option.name }}</label>
+                  <select name="options[{{ option.name | escape }}]">
+                    {% for value in option.values %}
+                      <option value="{{ value | escape }}">{{ value }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              {% endfor %}
+            {% endunless %}
+
+            <div class="product-quantity">
+              <label>Quantity</label>
+              <input type="number" name="quantity" value="1" min="1">
+            </div>
+
+            <button type="submit" name="add" class="product-add-button button">
+              {% if product.available %}
+                Add to Cart
+              {% else %}
+                Sold Out
+              {% endif %}
+            </button>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.product-template {
+  padding: 60px 0;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.product-media {
+  position: sticky;
+  top: 100px;
+}
+
+.product-featured-image {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.product-thumbnails {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.product-thumbnail {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.product-thumbnail:hover {
+  border-color: #6dba4e;
+}
+
+.product-info {
+  padding: 20px 0;
+}
+
+.product-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 24px;
+}
+
+.product-price {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.product-price-compare {
+  font-size: 24px;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.product-price-regular {
+  font-size: 32px;
+  font-weight: 700;
+  color: #6dba4e;
+}
+
+.product-description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 32px;
+}
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.product-option label,
+.product-quantity label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.product-option select,
+.product-quantity input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.product-add-button {
+  width: 100%;
+  padding: 16px;
+  font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .product-media {
+    position: relative;
+    top: auto;
+  }
+
+  .product-title {
+    font-size: 28px;
+  }
+}
+</style>

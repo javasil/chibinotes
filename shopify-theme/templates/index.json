@@ -1,0 +1,30 @@
+{% comment %}
+  This is the homepage template
+{% endcomment %}
+
+{% section 'hero-banner' %}
+{% section 'collection-grid' %}
+
+<style>
+  .index-sections {
+    margin-top: 0;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Homepage",
+  "sections": {
+    "hero-banner": {
+      "type": "hero-banner"
+    },
+    "collection-grid": {
+      "type": "collection-grid"
+    }
+  },
+  "order": [
+    "hero-banner",
+    "collection-grid"
+  ]
+}
+{% endschema %}

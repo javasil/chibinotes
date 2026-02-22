@@ -1,0 +1,205 @@
+<div class="cart-template">
+  <div class="container">
+    <h1 class="cart-title">Shopping Cart</h1>
+
+    {% if cart.item_count > 0 %}
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        <div class="cart-items">
+          {% for item in cart.items %}
+            <div class="cart-item">
+              <div class="cart-item-image">
+                {% if item.image %}
+                  <img src="{{ item.image | img_url: '200x' }}" alt="{{ item.title }}">
+                {% endif %}
+              </div>
+
+              <div class="cart-item-details">
+                <h3 class="cart-item-title">
+                  <a href="{{ item.url }}">{{ item.product.title }}</a>
+                </h3>
+                {% if item.variant.title != 'Default Title' %}
+                  <p class="cart-item-variant">{{ item.variant.title }}</p>
+                {% endif %}
+                <p class="cart-item-price">{{ item.price | money }}</p>
+              </div>
+
+              <div class="cart-item-quantity">
+                <input
+                  type="number"
+                  name="updates[]" 
+                  id="updates_{{ item.key }}"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  class="cart-quantity-input"
+                >
+              </div>
+
+              <div class="cart-item-total">
+                <p class="cart-item-total-price">{{ item.line_price | money }}</p>
+                <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity=0" class="cart-item-remove">
+                  Remove
+                </a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="cart-footer">
+          <div class="cart-subtotal">
+            <span>Subtotal:</span>
+            <span class="cart-subtotal-price">{{ cart.total_price | money }}</span>
+          </div>
+
+          <button type="submit" name="update" class="cart-update-button button">
+            Update Cart
+          </button>
+
+          <button type="submit" name="checkout" class="cart-checkout-button button">
+            Checkout
+          </button>
+        </div>
+      </form>
+    {% else %}
+      <div class="cart-empty">
+        <p>Your cart is currently empty.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="button">Continue Shopping</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+.cart-template {
+  padding: 60px 0;
+  min-height: 60vh;
+}
+
+.cart-title {
+  font-size: 48px;
+  font-weight: 700;
+  text-align: center;
+  color: #1a1a1a;
+  margin: 0 0 48px;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+.cart-items {
+  margin-bottom: 32px;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 120px 1fr 150px 150px;
+  gap: 24px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.cart-item-image img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.cart-item-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.cart-item-title a {
+  color: #1a1a1a;
+}
+
+.cart-item-variant {
+  font-size: 14px;
+  color: #999;
+  margin: 0 0 8px;
+}
+
+.cart-item-price {
+  font-size: 16px;
+  font-weight: 600;
+  color: #6dba4e;
+  margin: 0;
+}
+
+.cart-quantity-input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.cart-item-total {
+  text-align: right;
+}
+
+.cart-item-total-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 8px;
+}
+
+.cart-item-remove {
+  font-size: 14px;
+  color: #ff4757;
+  text-decoration: underline;
+}
+
+.cart-footer {
+  background: #f9f9f9;
+  padding: 32px;
+  border-radius: 12px;
+}
+
+.cart-subtotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.cart-subtotal-price {
+  color: #6dba4e;
+}
+
+.cart-update-button,
+.cart-checkout-button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.cart-checkout-button {
+  background: #1a1a1a;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.cart-empty p {
+  font-size: 20px;
+  color: #999;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .cart-item {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .cart-item-total {
+    text-align: center;
+  }
+}
+</style>

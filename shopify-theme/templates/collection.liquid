@@ -1,0 +1,89 @@
+<link rel="stylesheet" href="{{ 'template-collection.css' | asset_url }}" media="print" onload="this.media='all'">
+
+<div class="collection-template">
+  <div class="collection-header">
+    <div class="container">
+      <h1 class="collection-title">{{ collection.title }}</h1>
+      {% if collection.description != blank %}
+        <div class="collection-description rte">
+          {{ collection.description }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="collection-content">
+    <div class="container">
+      {% if collection.products.size > 0 %}
+        <div class="collection-product-grid">
+          {% for product in collection.products %}
+            {% render 'product-card', product: product %}
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          {% render 'pagination', paginate: paginate %}
+        {% endif %}
+      {% else %}
+        <div class="collection-empty">
+          <p>No products found in this collection.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<style>
+.collection-template {
+  padding: 40px 0;
+}
+
+.collection-header {
+  text-align: center;
+  padding: 60px 0;
+  background: linear-gradient(135deg, #fef9e7 0%, #fff8dc 100%);
+}
+
+.collection-title {
+  font-size: 48px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 16px;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+.collection-description {
+  font-size: 18px;
+  color: #555;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.collection-content {
+  padding: 60px 0;
+}
+
+.collection-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+.collection-empty {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 18px;
+  color: #999;
+}
+
+@media (max-width: 768px) {
+  .collection-title {
+    font-size: 32px;
+  }
+
+  .collection-product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+}
+</style>
