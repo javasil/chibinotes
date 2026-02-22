@@ -1,0 +1,109 @@
+<link rel="stylesheet" href="{{ 'section-collections.css' | asset_url }}" media="print" onload="this.media='all'">
+
+<div class="collections-section">
+  <div class="collections-decorations">
+    <div class="collections-circle collections-circle-1"></div>
+    <div class="collections-circle collections-circle-2"></div>
+    <div class="collections-circle collections-circle-3"></div>
+  </div>
+
+  <div class="collections-container">
+    {%- if section.settings.title != blank -%}
+      <h2 class="collections-title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+
+    <div class="collections-grid">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'collection' -%}
+            <div class="collection-card" {{ block.shopify_attributes }}>
+              <a href="{{ block.settings.collection.url | default: '#' }}" class="collection-card-link">
+                <div class="collection-card-image-wrapper">
+                  {%- if block.settings.image != blank -%}
+                    <img
+                      src="{{ block.settings.image | img_url: '400x' }}"
+                      alt="{{ block.settings.collection.title | default: block.settings.title }}"
+                      loading="lazy"
+                      class="collection-card-image"
+                    >
+                  {%- elsif block.settings.collection.featured_image != blank -%}
+                    <img
+                      src="{{ block.settings.collection.featured_image | img_url: '400x' }}"
+                      alt="{{ block.settings.collection.title }}"
+                      loading="lazy"
+                      class="collection-card-image"
+                    >
+                  {%- else -%}
+                    <div class="collection-card-placeholder">
+                      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </div>
+                  {%- endif -%}
+                </div>
+                {%- if block.settings.title != blank -%}
+                  <h3 class="collection-card-title">{{ block.settings.title }}</h3>
+                {%- elsif block.settings.collection.title != blank -%}
+                  <h3 class="collection-card-title">{{ block.settings.collection.title }}</h3>
+                {%- endif -%}
+              </a>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Trending Collections"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom title"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Grid",
+      "blocks": [
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

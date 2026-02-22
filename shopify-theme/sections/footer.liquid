@@ -1,0 +1,113 @@
+<link rel="stylesheet" href="{{ 'component-footer.css' | asset_url }}" media="print" onload="this.media='all'">
+
+<footer class="footer">
+  <div class="footer-container">
+    {%- if section.settings.show_tagline -%}
+      <div class="footer-tagline-section">
+        {%- if section.settings.tagline_title != blank -%}
+          <h3 class="footer-tagline-title">{{ section.settings.tagline_title }}</h3>
+        {%- endif -%}
+        {%- if section.settings.tagline_text != blank -%}
+          <p class="footer-tagline-text">{{ section.settings.tagline_text }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_partners -%}
+      <div class="footer-partners">
+        <div class="footer-partner-group">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'partner' -%}
+                <div class="footer-partner" {{ block.shopify_attributes }}>
+                  {%- if block.settings.label != blank -%}
+                    <span class="footer-partner-label">{{ block.settings.label }}</span>
+                  {%- endif -%}
+                  {%- if block.settings.logo != blank -%}
+                    <img
+                      src="{{ block.settings.logo | img_url: '150x' }}"
+                      alt="{{ block.settings.label }}"
+                      loading="lazy"
+                      class="footer-partner-logo"
+                    >
+                  {%- endif -%}
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_tagline",
+      "label": "Show tagline section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "tagline_title",
+      "label": "Tagline title",
+      "default": "Little Voices Speak!"
+    },
+    {
+      "type": "textarea",
+      "id": "tagline_text",
+      "label": "Tagline text",
+      "default": "Every detail tells a story. our creations blend craftsmanship and creativity to let the little voices speak!"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_partners",
+      "label": "Show partner logos",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "partner",
+      "name": "Partner",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        {
+          "type": "partner"
+        },
+        {
+          "type": "partner"
+        },
+        {
+          "type": "partner"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

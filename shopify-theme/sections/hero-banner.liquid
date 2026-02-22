@@ -1,0 +1,169 @@
+<link rel="stylesheet" href="{{ 'section-hero.css' | asset_url }}" media="print" onload="this.media='all'">
+
+<div class="hero-section">
+  <div class="hero-decorations">
+    <div class="hero-circle hero-circle-1"></div>
+    <div class="hero-circle hero-circle-2"></div>
+    <div class="hero-circle hero-circle-3"></div>
+    <div class="hero-circle hero-circle-4"></div>
+  </div>
+  
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-left">
+        {%- if section.settings.show_product_preview -%}
+          <div class="hero-product-preview">
+            {%- if section.settings.product_image != blank -%}
+              <img 
+                src="{{ section.settings.product_image | img_url: '400x' }}" 
+                alt="{{ section.settings.product_title }}"
+                loading="eager"
+                class="hero-product-image"
+              >
+            {%- endif -%}
+            {%- if section.settings.product_title != blank -%}
+              <p class="hero-product-title">{{ section.settings.product_title }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="hero-center">
+        {%- if section.settings.title != blank -%}
+          <h2 class="hero-title">{{ section.settings.title }}</h2>
+        {%- endif -%}
+        
+        <div class="hero-dashed-arrow">
+          <svg width="200" height="80" viewBox="0 0 200 80" fill="none">
+            <path d="M10 40 Q 70 10, 130 40" stroke="#6dba4e" stroke-width="2" stroke-dasharray="8,8" fill="none"/>
+            <path d="M130 40 L140 35 L135 45 Z" fill="#6dba4e"/>
+          </svg>
+        </div>
+
+        <div class="hero-pricing">
+          {%- if section.settings.original_price != blank -%}
+            <span class="hero-price-original">{{ section.settings.original_price }}</span>
+          {%- endif -%}
+          {%- if section.settings.discount_badge != blank -%}
+            <span class="hero-discount-badge">{{ section.settings.discount_badge }}</span>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.sale_price != blank -%}
+          <div class="hero-cta">
+            <span class="hero-price-sale">Just at <span class="hero-price-highlight">{{ section.settings.sale_price }}</span></span>
+            {%- if section.settings.sale_subtitle != blank -%}
+              <p class="hero-sale-subtitle">{{ section.settings.sale_subtitle }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link }}" class="hero-button">
+            {{ section.settings.button_label }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div class="hero-right">
+        {%- if section.settings.featured_image != blank -%}
+          <img 
+            src="{{ section.settings.featured_image | img_url: '600x' }}" 
+            alt="Featured products"
+            loading="eager"
+            class="hero-featured-image"
+          >
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.settings.show_slider_dots -%}
+      <div class="hero-slider-dots">
+        <span class="hero-dot hero-dot-active"></span>
+        <span class="hero-dot"></span>
+        <span class="hero-dot"></span>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Personalised Accessory stickers"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_preview",
+      "label": "Show product preview",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product preview image"
+    },
+    {
+      "type": "text",
+      "id": "product_title",
+      "label": "Product preview title",
+      "default": "132 Accessories Stickers"
+    },
+    {
+      "type": "text",
+      "id": "original_price",
+      "label": "Original price",
+      "default": "₹599"
+    },
+    {
+      "type": "text",
+      "id": "discount_badge",
+      "label": "Discount badge",
+      "default": "40% off"
+    },
+    {
+      "type": "text",
+      "id": "sale_price",
+      "label": "Sale price",
+      "default": "399"
+    },
+    {
+      "type": "text",
+      "id": "sale_subtitle",
+      "label": "Sale subtitle",
+      "default": "LIMITED TIME SALE | ORDER YOURS NOW"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image",
+      "label": "Featured product image"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_slider_dots",
+      "label": "Show slider dots",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}
