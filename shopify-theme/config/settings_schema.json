@@ -1,0 +1,60 @@
+{
+  "name": "WowKid Theme",
+  "version": "1.0.0",
+  "theme_name": "WowKid",
+  "theme_author": "Custom Theme",
+  "theme_documentation_url": "",
+  "theme_support_url": "",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_primary",
+      "label": "Primary Color",
+      "default": "#6dba4e"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary",
+      "label": "Secondary Color",
+      "default": "#fef9e7"
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Accent Color",
+      "default": "#ffeb3b"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "type_header_font",
+      "default": "assistant_n4",
+      "label": "Heading font",
+      "info": "Selecting a different font can affect the speed of your store."
+    },
+    {
+      "type": "font_picker",
+      "id": "type_body_font",
+      "default": "assistant_n4",
+      "label": "Body font",
+      "info": "Selecting a different font can affect the speed of your store."
+    },
+    {
+      "type": "header",
+      "content": "Favicon"
+    },
+    {
+      "type": "image_picker",
+      "id": "favicon",
+      "label": "Favicon image",
+      "info": "Will be scaled down to 32 x 32px"
+    }
+  ]
+}

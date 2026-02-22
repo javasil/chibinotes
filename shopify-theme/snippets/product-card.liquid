@@ -1,0 +1,142 @@
+{% comment %}
+  Renders product card
+  
+  Accepts:
+  - product: {Object} Product object
+  - show_vendor: {Boolean} Show vendor name (optional)
+  - show_rating: {Boolean} Show product rating (optional)
+  
+  Usage:
+  {% render 'product-card', product: product %}
+{% endcomment %}
+
+<div class="product-card">
+  <a href="{{ product.url }}" class="product-card-link">
+    <div class="product-card-image-wrapper">
+      {% if product.featured_image %}
+        <img
+          src="{{ product.featured_image | img_url: '400x' }}"
+          alt="{{ product.featured_image.alt | escape }}"
+          loading="lazy"
+          class="product-card-image"
+        >
+      {% else %}
+        <div class="product-card-placeholder">
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        </div>
+      {% endif %}
+      
+      {% if product.compare_at_price > product.price %}
+        <span class="product-card-badge">Sale</span>
+      {% endif %}
+    </div>
+    
+    <div class="product-card-content">
+      {% if show_vendor and product.vendor %}
+        <p class="product-card-vendor">{{ product.vendor }}</p>
+      {% endif %}
+      
+      <h3 class="product-card-title">{{ product.title }}</h3>
+      
+      <div class="product-card-price">
+        {% if product.compare_at_price > product.price %}
+          <span class="product-card-price-compare">{{ product.compare_at_price | money }}</span>
+        {% endif %}
+        <span class="product-card-price-regular">{{ product.price | money }}</span>
+      </div>
+    </div>
+  </a>
+</div>
+
+<style>
+.product-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.product-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.product-card-image-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 100%;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.product-card-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-card-image {
+  transform: scale(1.1);
+}
+
+.product-card-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #ff4757;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.product-card-content {
+  padding: 16px;
+}
+
+.product-card-vendor {
+  font-size: 12px;
+  color: #999;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.product-card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+.product-card-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.product-card-price-compare {
+  font-size: 14px;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.product-card-price-regular {
+  font-size: 18px;
+  font-weight: 700;
+  color: #6dba4e;
+}
+</style>
