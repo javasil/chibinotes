@@ -1,0 +1,47 @@
+/* Theme Styles */
+body {
+  background: #fefefe;
+  overflow-x: hidden;
+}
+
+.content-for-layout {
+  min-height: 60vh;
+}
+
+/* Container */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Buttons */
+.button {
+  display: inline-block;
+  padding: 14px 32px;
+  background: #6dba4e;
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #5da840;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(109, 186, 78, 0.3);
+}
+
+/* Section Spacing */
+.section {
+  padding: 60px 0;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 40px 0;
+  }
+}
